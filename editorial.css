@@ -443,29 +443,76 @@ a:focus-visible {
   transition: transform .35s var(--ease);
 }
 
-.book:focus {
-  outline: 3px solid var(--ink);
+
+.book-page {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 16px 15px 24px;
+  color: #233b34;
+  background: linear-gradient(90deg, #c1b69f, #f1ebdc 5%, #fffcf3 15%, #faf6eb);
+  border-radius: inherit;
+  box-shadow: inset -1px 0 #bfb6a3;
+  font: 400 .92rem/1.43 Georgia, serif;
+  overflow: auto;
+  scrollbar-width: thin;
+  visibility: hidden;
+  transition: visibility 0s .65s;
 }
 
-.book:focus-visible,
-.book:active {
-  transform: translateY(-9px) rotateY(-8deg);
+.page-label, .page-link {
+  font: 600 .75rem/1.3 var(--sans);
+  color: #35574b;
+}
+.page-label {
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  border-bottom: 1px solid #bcc6b8;
+  padding-bottom: 9px;
+}
+.page-link {
+  margin-top: auto;
+  align-self: flex-end;
+  border-bottom: 1px solid;
 }
 
-@media (hover: hover) {
-  .book:hover {
-    transform: translateY(-14px) rotateY(-10deg) rotateZ(-1deg);
-    filter: drop-shadow(8px 13px 9px #23302563);
-  }
-
-  .book:hover .book-cover::before {
-    transform: translate(-5px, -5px) scale(1.06);
-    opacity: .65;
-  }
-
-  .book:hover .book-arrow {
-    transform: translate(1px, -3px);
-  }
+.book-cover, .book::after {
+  transform-origin: left center;
+  transition: transform .65s var(--ease), opacity .15s .08s;
+  pointer-events: none;
+}
+.book-cover { width: 100%; }
+.book::after {
+  position: absolute;
+  inset: 2px 1px;
+  background: linear-gradient(90deg, #c9bfa7, #faf5e8 15%, #e2dac8);
+  border-radius: inherit;
+  content: "";
+  transition-delay: .07s, .12s;
+}
+.book-cover { z-index: 1; }
+.book:focus-visible { outline: 3px solid var(--ink); }
+.book:is(.is-open, :focus-visible) {
+  transform: translateY(-10px);
+  filter: drop-shadow(6px 12px 8px #23302555);
+}
+.book:is(.is-open, :focus-visible) .book-page {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.book:is(.is-open, :focus-visible) .book-cover,
+.book:is(.is-open, :focus-visible)::after {
+  transform: perspective(850px) rotateY(-98deg);
+  opacity: 0;
+  transition-delay: .08s, .48s;
+}
+.book:is(.is-open, :focus-visible)::after {
+  transition-delay: .16s, .56s;
+}
+@media (min-width: 821px) and (max-width: 970px), (min-width: 571px) and (max-width: 680px) {
+  .book-page { font-size: .83rem; line-height: 1.35; padding: 14px 12px 12px 19px; gap: 8px; }
 }
 
 .projects {
@@ -851,9 +898,7 @@ a:focus-visible {
   }
 
   .button:hover,
-  .book:is(:hover, :focus-visible, :active),
-  .book:hover .book-cover::before,
-  .book:hover .book-arrow,
+  .book:is(.is-open, :focus-visible),
   .project-trigger[aria-expanded="true"] .project-orb {
     transform: none;
   }
