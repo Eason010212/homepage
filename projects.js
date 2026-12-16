@@ -6,6 +6,7 @@ let active = null;
 let pinned = false;
 
 function selectProject(trigger, keepOpen = false) {
+  display.querySelector(".draw-result").textContent = "";
   active = trigger;
   pinned = keepOpen;
 
@@ -21,7 +22,7 @@ display.classList.add("is-interactive");
 
 triggers.forEach((trigger) => {
   trigger.addEventListener("pointerenter", (event) => {
-    if (mouseHover.matches && event.pointerType === "mouse" && trigger !== active) {
+    if (!drawing && !pinned && mouseHover.matches && event.pointerType === "mouse" && trigger !== active) {
       const openPanel = panels[triggers.indexOf(active)];
       if (!openPanel?.contains(document.activeElement)) {
         selectProject(trigger);
@@ -30,6 +31,7 @@ triggers.forEach((trigger) => {
   });
 
   trigger.addEventListener("click", () => {
+    if (drawing) return;
     if (active === trigger && pinned) {
       selectProject(null);
     } else {
@@ -59,4 +61,32 @@ document.addEventListener("keydown", (event) => {
     active.focus({preventScroll: true});
   }
   selectProject(null);
+});
+const draw = display.querySelector(".project-draw");
+const result = display.querySelector(".draw-result");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let drawing = false;
+
+draw.addEventListener("click", async () => {
+  if (drawing) return;
+  drawing = true;
+  draw.setAttribute("aria-disabled", "true");
+  const pool = triggers.filter(button => button !== active);
+  const winner = pool[Math.floor(Math.random() * pool.length)];
+  if (!reducedMotion.matches) {
+    await Promise.allSettled(triggers.map((ball, i) => {
+      const direction = i % 2 ? -1 : 1;
+      return ball.animate([
+        { transform: "none" },
+        { transform: `translate(${direction * 14}%, -13%) rotate(${direction * 32}deg)` },
+        { transform: `translate(${-direction * 9}%, 5%) rotate(${-direction * 18}deg)` },
+        { transform: `translate(${direction * 4}%, -6%) rotate(8deg)` },
+        { transform: "none" }
+      ], { duration: 620, delay: i * 40, easing: "ease-in-out" }).finished;
+    }));
+  }
+  selectProject(winner, true);
+  result.textContent = winner.getAttribute("aria-label");
+  drawing = false;
+  draw.removeAttribute("aria-disabled");
 });

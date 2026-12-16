@@ -476,99 +476,69 @@ a:focus-visible {
   margin-top: 20px;
 }
 
+
 .project-stage {
-  --glass-depth: 34px;
-  --glass-top: 56px;
-  --glass-height: 151px;
-  --glass-edge: #7b9f94;
-  --orb-size: clamp(48px, 15vw, 102px);
-  --orb-lift: calc(var(--glass-height) - var(--glass-depth) / 2 - var(--orb-size) / 2 - 13px);
   position: relative;
   isolation: isolate;
   display: none;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  justify-items: center;
-  align-items: end;
-  height: calc(var(--glass-top) + var(--glass-height));
-  padding: 0 calc(var(--glass-depth) + 12px) 13px 12px;
+  width: min(100%, 610px);
+  aspect-ratio: 2.15;
+  margin: 35px auto 32px;
+  container-type: inline-size;
 }
 
-.is-interactive .project-stage {
-  display: grid;
-}
+.is-interactive .project-stage { display: block; }
 
-/* The top outline is the open mouth of the case. */
-.project-stage::before,
-.project-stage::after,
-.glass-box-rims,
-.glass-box-rims::before,
-.glass-box-rims::after,
-.glass-box-side {
+.project-stage::before, .project-stage::after, .glass-box-rims {
+  content: "";
   position: absolute;
   pointer-events: none;
+  inset: 0 2% 0;
+  border-radius: 5% / 10%;
 }
 
 .project-stage::before {
-  z-index: -2;
-  inset: var(--glass-top) 0 var(--glass-depth) var(--glass-depth);
-  border: 1px solid #8ba99f;
-  border-radius: 6px 6px 12px 12px;
-  background: linear-gradient(150deg, #fafffc33, #8ebcaf26);
-  box-shadow: inset 0 0 0 1px #ffffffbd;
-  content: "";
+  background: radial-gradient(ellipse at 50% 8%, #fafff7, #c2dcd2 65%, #74988b);
+  box-shadow: inset 0 5px 18px #23463966, 0 24px 18px -15px #122e2966;
 }
 
 .glass-box-rims {
-  z-index: -1;
-  inset: var(--glass-top) 0 0;
-}
-
-.glass-box-rims::before,
-.glass-box-rims::after {
-  left: 0;
-  right: var(--glass-depth);
-  height: var(--glass-depth);
-  border: 1px solid var(--glass-edge);
-  border-radius: 6px;
-  transform: skewX(-45deg);
-  transform-origin: left bottom;
-  content: "";
-}
-
-.glass-box-rims::before {
-  top: 0;
-  box-shadow: inset 0 0 0 1px #ffffffe0;
-}
-
-.glass-box-rims::after {
-  bottom: 0;
-  background: linear-gradient(#bdd9d228, #85b1a45c);
-  box-shadow: inset 0 -2px #ffffffb3, 0 12px 15px -10px #233d3473;
-}
-
-.glass-box-side {
-  z-index: 1;
-  inset: var(--glass-top) 0 var(--glass-depth) auto;
-  width: var(--glass-depth);
-  border: 1px solid var(--glass-edge);
-  border-radius: 4px 6px 10px 3px;
-  background: linear-gradient(90deg, #8bbdb13d, #f4fffc6b 72%, #8db6ab4d);
-  box-shadow: inset -1px 0 #ffffffeb;
-  transform: skewY(-45deg);
-  transform-origin: right top;
+  inset: -4% 1% auto;
+  height: 14%;
+  border: 2px solid #b7ceb9;
+  border-radius: 8% / 50%;
+  background: linear-gradient(#47675e, #aec6b8);
+  box-shadow: inset 0 3px 5px #18393177, 0 2px white;
 }
 
 .project-stage::after {
-  z-index: 1;
-  inset: calc(var(--glass-top) + var(--glass-depth)) var(--glass-depth) 0 0;
-  border: 1px solid var(--glass-edge);
-  border-radius: 5px 4px 12px 12px;
-  background:
-    linear-gradient(121deg, transparent 9%, #ffffff59 9.2%, #ffffff14 20%, transparent 20.2%, transparent 22%, #ffffff38 22.2%, transparent 23%),
-    linear-gradient(0deg, #a1c8bd42, #ebf9f31c 38%, #ffffff0d 78%, #ffffff4d);
-  box-shadow: inset 0 0 0 1px #ffffffe0, inset 0 -6px #8fb3a740, inset 0 -8px #ffffffa6;
-  content: "";
+  inset: 8% 2% 0;
+  z-index: 5;
+  background: linear-gradient(112deg, transparent 12%, #fff4 12.3% 15%, transparent 15.3% 17%, #fff2 17.3% 18%, transparent 18.3% 76%, #fff2 76.3%, transparent 94%);
+  border: 2px solid #ffffffbc;
+  box-shadow: inset 6px 0 6px #fff9, inset -7px 0 9px #335c5152, inset 0 -12px 14px #213b3844;
 }
+
+.project-draw {
+  position: absolute;
+  z-index: 6;
+  bottom: -6%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 0 1.6em;
+  border: 2px solid #e1c690;
+  border-radius: 28px;
+  color: #fffbe8;
+  background: linear-gradient(#315b50, #14332d);
+  box-shadow: 0 4px #0d2721, 0 8px 10px #15352c55;
+  font: 600 clamp(.8rem, 3cqw, 1rem) var(--sans, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.project-draw:active { translate: 0 3px; }
+.draw-result { position: absolute; clip-path: inset(50%); }
 
 .project-textbooks {
   --orb-light: #e1f6c2;
@@ -598,8 +568,19 @@ a:focus-visible {
   --orb-glow: #aa90e5ab;
 }
 
+
+.project-trigger.project-textbooks { left: 5%; bottom: 14%; --tilt: -14deg; }
+.project-trigger.project-mixio { left: 24%; bottom: 31%; --tilt: 12deg; z-index: 0; }
+.project-trigger.project-seed { left: 45%; bottom: 12%; --tilt: -9deg; z-index: 2; }
+.project-trigger.project-dissertation { left: 66%; bottom: 26%; --tilt: 13deg; }
+
 .project-trigger {
-  position: relative;
+  position: absolute;
+  z-index: 1;
+  --orb-size: 29cqw;
+  --orb-lift: 6cqw;
+
+
   width: var(--orb-size);
   height: var(--orb-size);
   padding: 0;
@@ -642,12 +623,12 @@ a:focus-visible {
   background:
     radial-gradient(ellipse at 31% 23%, #ffffffc7 0, transparent 22%),
     radial-gradient(circle at 34% 27%, var(--orb-light) 0, var(--orb-color) 40%, var(--orb-dark) 79%);
-  box-shadow: inset 0 -3px 8px #21393570, inset 0 2px 4px #ffffff6e, 0 4px 8px #263a363d;
+  box-shadow: inset -1cqw -1.5cqw 2cqw #142b3870, inset .3cqw .4cqw .8cqw #ffffffba, 0 1.4cqw 2cqw #18342e55;
   transition: transform .5s var(--ease), box-shadow .45s;
 }
 
 .project-trigger[aria-expanded="true"] {
-  z-index: 2;
+  z-index: 4;
 }
 
 .project-trigger[aria-expanded="true"]::before {
@@ -659,7 +640,27 @@ a:focus-visible {
   box-shadow: inset 0 0 12px #ffffff91, 0 0 14px var(--orb-glow), 0 0 34px var(--orb-glow);
 }
 
+.project-orb::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 22% 10% at 37% 10%, #fffd, transparent);
+  box-shadow: inset 0 -.5cqw .6cqw #fff4;
+  transform: rotate(-26deg);
+}
+
+.project-trigger:not([aria-expanded="true"]) .project-orb {
+  animation: bob 4s ease-in-out infinite alternate;
+}
+.project-trigger:nth-of-type(odd) .project-orb { animation-delay: -3s; }
+@keyframes bob {
+  from { translate: 0 .3cqw; rotate: -3deg; }
+  to { translate: 0 -1cqw; rotate: 4deg; }
+}
+
 .orb-icon {
+  transform: rotate(var(--tilt));
   position: relative;
   width: 1em;
   height: 1em;
@@ -820,13 +821,9 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 620px) {
-  .project-stage {
-    --glass-depth: 16px;
-    --glass-top: 38px;
-    --glass-height: 106px;
-    padding-inline: 6px calc(var(--glass-depth) + 6px);
-  }
+@media (max-width: 480px) {
+  .project-stage { margin-bottom: 52px; }
+  .project-draw { bottom: -19%; }
 }
 
 @media (max-width: 570px) {
